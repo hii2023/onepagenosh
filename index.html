@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOSH7 Subscription</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f7f7f7;
+    overflow: hidden;
+  }
+
+  .screen {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+  }
+
+  h1, h2 {
+    margin-bottom: 20px;
+  }
+
+  button {
+    margin: 10px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: black;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  input, textarea {
+    padding: 12px;
+    width: 80%;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+  }
+
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin: 10px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+let step = 0;
+
+let data = {
+  goal: "",
+  meal: "",
+  batch: "",
+  plan: "",
+  name: "",
+  phone: "",
+  address: ""
+};
+
+const app = document.getElementById("app");
+
+function render() {
+  app.innerHTML = "";
+
+  const screen = document.createElement("div");
+  screen.className = "screen";
+
+  // STEP 1
+  if (step === 0) {
+    screen.innerHTML = `
+      <h1>Let’s build your healthy routine 🍃</h1>
+      <button onclick="next()">Start</button>
+    `;
+  }
+
+  // STEP 2
+  if (step === 1) {
+    screen.innerHTML = `
+      <h2>Why are you choosing healthy meals?</h2>
+      <div class="card" onclick="select('goal','Weight Loss')">Weight Loss</div>
+      <div class="card" onclick="select('goal','Stay Fit')">Stay Fit</div>
+      <div class="card" onclick="select('goal','Eat Clean')">Eat Clean</div>
+    `;
+  }
+
+  // STEP 3
+  if (step === 2) {
+    screen.innerHTML = `
+      <h2>What do you prefer?</h2>
+      <div class="card" onclick="select('meal','Veg')">Veg 🥗</div>
+      <div class="card" onclick="select('meal','Protein')">High Protein 💪</div>
+      <div class="card" onclick="select('meal','Mix')">Mix 🍱</div>
+    `;
+  }
+
+  // STEP 4
+  if (step === 3) {
+    screen.innerHTML = `
+      <h2>When should we deliver?</h2>
+      <div class="card" onclick="select('batch','Lunch')">Lunch (12–2 PM)</div>
+      <div class="card" onclick="select('batch','Dinner')">Dinner (7–9 PM)</div>
+    `;
+  }
+
+  // STEP 5
+  if (step === 4) {
+    screen.innerHTML = `
+      <h2>Perfect plan for you</h2>
+      <div class="card" onclick="select('plan','Monthly ₹2999')">
+        Monthly ₹2999 ⭐<br><small>Best Results</small>
+      </div>
+      <div class="card" onclick="select('plan','Weekly ₹999')">
+        Weekly ₹999<br><small>Starter</small>
+      </div>
+    `;
+  }
+
+  // STEP 6
+  if (step === 5) {
+    screen.innerHTML = `
+      <h2>Where should we deliver?</h2>
+      <textarea id="address" placeholder="Enter address"></textarea>
+      <button onclick="saveAddress()">Continue</button>
+    `;
+  }
+
+  // STEP 7
+  if (step === 6) {
+    screen.innerHTML = `
+      <h2>Your details</h2>
+      <input id="name" placeholder="Name"/>
+      <input id="phone" placeholder="Phone"/>
+      <button onclick="saveUser()">Continue</button>
+    `;
+  }
+
+  // STEP 8
+  if (step === 7) {
+    screen.innerHTML = `
+      <h2>You’re all set 🎉</h2>
+      <pre>${JSON.stringify(data, null, 2)}</pre>
+      <button onclick="pay()">Pay Now</button>
+    `;
+  }
+
+  app.appendChild(screen);
+}
+
+function next() {
+  step++;
+  render();
+}
+
+function select(key, value) {
+  data[key] = value;
+  next();
+}
+
+function saveAddress() {
+  data.address = document.getElementById("address").value;
+  next();
+}
+
+function saveUser() {
+  data.name = document.getElementById("name").value;
+  data.phone = document.getElementById("phone").value;
+  next();
+}
+
+function pay() {
+  alert("Integrate Razorpay here");
+}
+
+render();
+</script>
+
+</body>
+</html>
